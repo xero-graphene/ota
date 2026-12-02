@@ -2,7 +2,9 @@ name: Create release
 
 on:
   schedule:
-    # Keep this interval: with a 15-minute cron (5acae05), GitHub created no scheduled runs at all in this repo.
+    # GitHub starts this repo's scheduled runs up to ~8 hours late and skips slots, so this 2-hour cron ran only
+    # about every 8 hours (a 15-minute cron in 5acae05 got no runs at all).
+    # schedule-next-check below sets the real interval; this cron restarts that chain if it ever breaks.
     - cron: '0 */2 * * *'
    # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -48,3 +50,20 @@ jobs:
     if: needs.create-release.outputs.release_created == 'true'
     uses: ./.github/workflows/release-multiple.yaml
     secrets: inherit
+
+  schedule-next-check:
+    needs: create-release
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    # A newer run cancels the waiting job, so only one chain of checks exists at a time.
+    concurrency:
+      group: create-release-next-check
+      cancel-in-progress: true
+    steps:
+      - run: sleep 4h
+      # workflow_dispatch is one of the events GITHUB_TOKEN is allowed to trigger.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run create-release.yaml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
