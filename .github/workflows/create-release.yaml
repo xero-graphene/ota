@@ -55,6 +55,8 @@ jobs:
     needs: create-release
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    # Environment T has a 240-minute wait timer: the job waits before it gets a runner, so no VM idles.
+    environment: T
     permissions:
       actions: write
     # A newer run cancels the waiting job, so only one chain of checks exists at a time.
@@ -62,7 +64,6 @@ jobs:
       group: create-release-next-check
       cancel-in-progress: true
     steps:
-      - run: sleep 4h
       # workflow_dispatch is one of the events GITHUB_TOKEN is allowed to trigger.
       - env:
           GH_TOKEN: ${{ github.token }}
