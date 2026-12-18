@@ -1,7 +1,7 @@
 {
   "version": 2,
   "full": {
-    "location_ota": "https://github.com/xero-graphene/ota/releases/download/2026121001/caiman-2026121001-5cc4fc0-magisk-v31.1.zip",
-    "location_csig": "https://github.com/xero-graphene/ota/releases/download/2026121001/caiman-2026121001-5cc4fc0-magisk-v31.1.zip.csig"
+    "location_ota": "https://github.com/xero-graphene/ota/releases/download/2026121601/caiman-2026121601-687bf2e-magisk-v31.1.zip",
+    "location_csig": "https://github.com/xero-graphene/ota/releases/download/2026121601/caiman-2026121601-687bf2e-magisk-v31.1.zip.csig"
   }
 }
